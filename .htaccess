@@ -1,0 +1,32 @@
+# React Router Support - Handle client-side routing
+RewriteEngine On
+RewriteBase /internal/redesgin/
+
+# Don't rewrite API requests
+RewriteCond %{REQUEST_URI} ^/internal/redesgin/backend/api.* [NC]
+RewriteRule ^ - [L]
+
+# Don't rewrite existing files
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Don't rewrite existing directories
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# All other requests go to index.html for React Router
+RewriteRule ^ index.html [L]
+
+# Optional: Prevent directory listing
+Options -Indexes
+
+# Set correct MIME types for JavaScript modules
+<FilesMatch "\.js$">
+    Header set Content-Type "application/javascript"
+</FilesMatch>
+
+# Optional: Protect .htaccess file
+<Files .htaccess>
+    Order allow,deny
+    Deny from all
+</Files>
